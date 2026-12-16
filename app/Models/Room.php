@@ -38,4 +38,12 @@ class Room extends Model
             default    => 'Experience elegance and exceptional comfort.',
         };
     }
+
+    // Uploaded photo if there is one, otherwise the default picture for the room type
+    public function getImageUrlAttribute(): string
+    {
+        return $this->photo
+            ? asset('storage/' . $this->photo)
+            : asset('images/' . $this->image);
+    }
 }
